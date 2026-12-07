@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">TerraTTS Studio — озвучивание книг и текстов локальным ONNX-движком или через облако</title>
+  <desc id="hero-desc">Слева название проекта и краткое описание. Справа схема: текст с расставленными ударениями поступает на локальный ONNX-синтез или облачный бэкенд, превращается в звуковую волну и собирается в файл MP3.</desc>
+
+  <rect width="1200" height="340" rx="26" fill="#EEF5FC"/>
+
+  <g id="title-block" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="64" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="3" fill="#526B8D">СИНТЕЗ РЕЧИ · WINDOWS</text>
+    <text x="64" y="146" font-size="60" font-weight="700" fill="#132B50">TerraTTS Studio</text>
+    <text x="64" y="186" font-size="22" fill="#526B8D">Локальный ONNX-синтез и облачные бэкенды.</text>
+    <text x="64" y="216" font-size="22" fill="#526B8D">Книги и тексты — в готовые MP3 и WAV.</text>
+    <text x="64" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#526B8D">Python 3.12 · PySide6 · ONNX Runtime · MIT</text>
+  </g>
+
+  <g id="proof-card" transform="translate(680 40)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect width="456" height="260" rx="18" fill="#FFFFFF" stroke="#D3E1F2" stroke-width="1.5"/>
+
+    <g id="source-text">
+      <text x="24" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="2" fill="#8295AF">ТЕКСТ · УДАРЕНИЯ</text>
+      <text x="24" y="62" font-size="20" fill="#132B50">Он открыл зам<tspan font-weight="700" fill="#1687F8">+</tspan>ок старого з<tspan font-weight="700" fill="#1687F8">+</tspan>амка</text>
+      <path d="M28 76 V90 M22 84 L28 90 L34 84" fill="none" stroke="#8295AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g id="backends" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#526B8D">
+      <text x="24" y="120">локально · ONNX (CPU / CUDA)</text>
+      <text x="24" y="146">облако · OpenRouter / Fish Audio</text>
+    </g>
+
+    <g id="waveform" fill="#1687F8">
+      <rect x="24" y="175" width="6" height="10" rx="3"/>
+      <rect x="36" y="171" width="6" height="18" rx="3"/>
+      <rect x="48" y="167" width="6" height="26" rx="3"/>
+      <rect x="60" y="163" width="6" height="34" rx="3"/>
+      <rect x="72" y="169" width="6" height="22" rx="3"/>
+      <rect x="84" y="173" width="6" height="14" rx="3"/>
+      <rect x="96" y="165" width="6" height="30" rx="3"/>
+      <rect x="108" y="158" width="6" height="44" rx="3"/>
+      <rect x="120" y="154" width="6" height="52" rx="3"/>
+      <rect x="132" y="161" width="6" height="38" rx="3"/>
+      <rect x="144" y="168" width="6" height="24" rx="3"/>
+      <rect x="156" y="172" width="6" height="16" rx="3"/>
+      <rect x="168" y="166" width="6" height="28" rx="3"/>
+      <rect x="180" y="156" width="6" height="48" rx="3"/>
+      <rect x="192" y="152" width="6" height="56" rx="3"/>
+      <rect x="204" y="160" width="6" height="40" rx="3"/>
+      <rect x="216" y="170" width="6" height="20" rx="3"/>
+      <rect x="228" y="174" width="6" height="12" rx="3"/>
+      <rect x="240" y="169" width="6" height="22" rx="3"/>
+      <rect x="252" y="162" width="6" height="36" rx="3"/>
+      <rect x="264" y="155" width="6" height="50" rx="3"/>
+      <rect x="276" y="151" width="6" height="58" rx="3"/>
+      <rect x="288" y="159" width="6" height="42" rx="3"/>
+      <rect x="300" y="167" width="6" height="26" rx="3"/>
+      <rect x="312" y="173" width="6" height="14" rx="3"/>
+      <rect x="324" y="171" width="6" height="18" rx="3"/>
+      <rect x="336" y="164" width="6" height="32" rx="3"/>
+      <rect x="348" y="157" width="6" height="46" rx="3"/>
+      <rect x="360" y="154" width="6" height="52" rx="3"/>
+      <rect x="372" y="163" width="6" height="34" rx="3"/>
+      <rect x="384" y="172" width="6" height="16" rx="3"/>
+      <rect x="396" y="175" width="6" height="10" rx="3"/>
+      <rect x="408" y="176" width="6" height="8" rx="3"/>
+      <rect x="420" y="174" width="6" height="12" rx="3"/>
+    </g>
+
+    <g id="output-row" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <rect x="24" y="216" width="150" height="28" rx="14" fill="#EAF4FF"/>
+      <text x="99" y="235" text-anchor="middle" font-size="16" fill="#0867CB">output.mp3</text>
+      <text x="432" y="235" text-anchor="end" font-size="18" font-weight="700" fill="#168A63">RTF 0.086 · CPU</text>
+    </g>
+  </g>
+</svg>

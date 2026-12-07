@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="workflow-title workflow-desc">
+  <title id="workflow-title">Как TerraTTS Studio превращает книгу в аудиофайл</title>
+  <desc id="workflow-desc">Пять этапов: источник (текст или книга), разбор на главы и чанки, подготовка текста (числа, ударения, словарь), синтез локально в ONNX или в облаке, сборка результата в MP3 или WAV.</desc>
+
+  <rect width="1200" height="300" rx="26" fill="#EEF5FC"/>
+
+  <g id="arrows" fill="none" stroke="#8295AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M248 150 H272 M266 144 L272 150 L266 156"/>
+    <path d="M472 150 H496 M490 144 L496 150 L490 156"/>
+    <path d="M696 150 H720 M714 144 L720 150 L714 156"/>
+    <path d="M920 150 H944 M938 144 L944 150 L938 156"/>
+  </g>
+
+  <g id="nodes" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <g id="step-source" transform="translate(64 75)">
+      <rect width="176" height="150" rx="16" fill="#FFFFFF" stroke="#D3E1F2" stroke-width="1.5"/>
+      <text x="16" y="40" font-size="20" font-weight="600" fill="#132B50">Источник</text>
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#526B8D">
+        <text x="16" y="72">.txt .md .log</text>
+        <text x="16" y="96">.fb2 .epub</text>
+        <text x="16" y="120">.docx</text>
+      </g>
+    </g>
+
+    <g id="step-parse" transform="translate(288 75)">
+      <rect width="176" height="150" rx="16" fill="#FFFFFF" stroke="#D3E1F2" stroke-width="1.5"/>
+      <text x="16" y="40" font-size="20" font-weight="600" fill="#132B50">Разбор</text>
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#526B8D">
+        <text x="16" y="72">главы, чанки</text>
+        <text x="16" y="96">сноски</text>
+      </g>
+    </g>
+
+    <g id="step-prepare" transform="translate(512 75)">
+      <rect width="176" height="150" rx="16" fill="#FFFFFF" stroke="#D3E1F2" stroke-width="1.5"/>
+      <text x="16" y="40" font-size="20" font-weight="600" fill="#132B50">Подготовка</text>
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#526B8D">
+        <text x="16" y="72">числа → слова</text>
+        <text x="16" y="96">ударения</text>
+        <text x="16" y="120">+ словарь</text>
+      </g>
+    </g>
+
+    <g id="step-synth" transform="translate(736 75)">
+      <rect width="176" height="150" rx="16" fill="#FFFFFF" stroke="#1687F8" stroke-width="2"/>
+      <text x="16" y="40" font-size="20" font-weight="600" fill="#132B50">Синтез</text>
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#526B8D">
+        <text x="16" y="72">ONNX CPU/CUDA</text>
+        <text x="16" y="96">или облако</text>
+      </g>
+    </g>
+
+    <g id="step-result" transform="translate(960 75)">
+      <rect width="176" height="150" rx="16" fill="#132B50"/>
+      <text x="16" y="40" font-size="20" font-weight="600" fill="#FFFFFF">Результат</text>
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#D9ECFF">
+        <text x="16" y="72">MP3 / WAV</text>
+        <text x="16" y="96">+ Loudnorm</text>
+      </g>
+    </g>
+  </g>
+</svg>
