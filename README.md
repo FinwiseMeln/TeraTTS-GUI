@@ -18,10 +18,11 @@
 
 ## Быстрый старт
 
-### Готовая портативная сборка (Windows 10/11 x64)
-Скачайте релиз с включёнными `python/`, `venv/`, `ffmpeg/` и моделями — достаточно запустить `Start.cmd`.
+> **На данный момент готовые релизы (portable-сборки с `python/`, `venv/`, `ffmpeg/`, моделями) не публикуются.**  
+> Единственный способ запустить — собрать окружение из исходников (см. ниже).  
+> Если вы хотите помочь с CI/CD для автоматических релизов — PR приветствуются.
 
-### Установка из исходников
+### Установка из исходников (Windows 10/11 x64, Python 3.12+)
 ```powershell
 git clone https://github.com/FinwiseMeln/TeraTTS-GUI.git
 cd TeraTTS-GUI
@@ -50,6 +51,9 @@ python -X utf8 update_models.py --install
 ```cmd
 Start.cmd
 ```
+или вручную: `$env:PYTHONUTF8 = "1"; python app\teratts_gui.py`
+
+> **Важно про ONNX Runtime:** пакеты `onnxruntime` (CPU) и `onnxruntime-gpu` устанавливают **одни и те же файлы** (`onnxruntime/capi/*.dll`, `onnxruntime_pybind11_state.pyd`). При одновременной установке второй затирает первый, и `CUDAExecutionProvider` молча исчезает. Используйте либо `.[gpu]`, либо `.[cpu]`.
 или вручную: `$env:PYTHONUTF8 = "1"; python app\teratts_gui.py`
 
 > **Важно про ONNX Runtime:** пакеты `onnxruntime` (CPU) и `onnxruntime-gpu` устанавливают одни и те же файлы. При одновременной установке второй затирает первый, и `CUDAExecutionProvider` молча исчезает. Используйте либо `.[gpu]`, либо `.[cpu]`.
