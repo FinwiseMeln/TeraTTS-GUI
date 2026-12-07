@@ -190,7 +190,7 @@ def test_no_personal_or_hardcoded_local_paths_in_python_files():
 
 def test_normalize_typography_no_unsupported_warning():
     import warnings
-    from app.teratts import UnicodeIndexer, normalize_input_text
+    from teratts import UnicodeIndexer, normalize_input_text
 
     indexer = UnicodeIndexer(ROOT / "unicode_indexer.json")
     samples = [

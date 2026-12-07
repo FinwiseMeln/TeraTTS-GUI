@@ -108,7 +108,9 @@ def test_storable_path_roundtrip():
 
 
 def test_storable_path_keeps_foreign_drive():
-    assert os.path.isabs(g._to_storable_path("D:/elsewhere/x"))
+    cur_drive = os.path.splitdrive(os.path.abspath(g.ROOT_DIRECTORY))[0].upper()
+    foreign = "Z:" if cur_drive != "Z:" else "Y:"
+    assert os.path.isabs(g._to_storable_path(f"{foreign}/elsewhere/x"))
 
 
 # --- лимиты чанков ---
