@@ -6,7 +6,7 @@
 #   путей из 316). Если поставить оба, второй затирает первый и
 #   CUDAExecutionProvider молча пропадает. В этой сборке используется GPU-вариант.
 #       pip install -r requirements.txt               # CUDA (как в текущем venv)
-#       pip install -r requirements.txt --no-deps onnxruntime  # только если GPU не нужен
+#       pip install -e ".[cpu]"                               # если GPU не нужен (не ставьте поверх requirements.txt)
 onnxruntime-gpu==1.23.2
 numpy==2.5.5
 # Трансформеры + токенизаторы turbo3.1 (sentencepiece обязателен для AutoTokenizer)

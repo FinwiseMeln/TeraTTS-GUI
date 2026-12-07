@@ -23,6 +23,9 @@
 > Если вы хотите помочь с CI/CD для автоматических релизов — PR приветствуются.
 
 ### Установка из исходников (Windows 10/11 x64, Python 3.12+)
+
+Требуется **Python 3.12+** и **FFmpeg** (в системном `PATH` или в подпапке `ffmpeg\ffmpeg.exe` — нужен для экспорта в MP3 с `libmp3lame`, фильтра `Loudnorm` и перекодировки облачных ответов OpenRouter).
+
 ```powershell
 git clone https://github.com/FinwiseMeln/TeraTTS-GUI.git
 cd TeraTTS-GUI
@@ -53,10 +56,7 @@ Start.cmd
 ```
 или вручную: `$env:PYTHONUTF8 = "1"; python app\teratts_gui.py`
 
-> **Важно про ONNX Runtime:** пакеты `onnxruntime` (CPU) и `onnxruntime-gpu` устанавливают **одни и те же файлы** (`onnxruntime/capi/*.dll`, `onnxruntime_pybind11_state.pyd`). При одновременной установке второй затирает первый, и `CUDAExecutionProvider` молча исчезает. Используйте либо `.[gpu]`, либо `.[cpu]`.
-или вручную: `$env:PYTHONUTF8 = "1"; python app\teratts_gui.py`
-
-> **Важно про ONNX Runtime:** пакеты `onnxruntime` (CPU) и `onnxruntime-gpu` устанавливают одни и те же файлы. При одновременной установке второй затирает первый, и `CUDAExecutionProvider` молча исчезает. Используйте либо `.[gpu]`, либо `.[cpu]`.
+> **Важно про ONNX Runtime:** пакеты `onnxruntime` (CPU) и `onnxruntime-gpu` устанавливают **одни и те же файлы** (`onnxruntime/capi/*.dll`, `onnxruntime_pybind11_state.pyd`). При одновременной установке второй затирает первый, и `CUDAExecutionProvider` молча исчезает. Используйте либо `.[gpu]`, либо `.[cpu]`. *(Один из рантаймов нужен и для запуска GUI с облачными бэкендами.)*
 
 ---
 
@@ -81,7 +81,7 @@ Start.cmd
 | **Локальный ONNX (TeraTTS)** | оффлайн-синтез на CPU или CUDA | не нужен | 10 стилей в `styles/` |
 | **OpenRouter** | `openrouter.ai/api/v1/audio/speech` (Fish S2.1 / S3, HeyGen) | `OPENROUTER_API_KEY` | `reference_id` Fish, голоса HeyGen или образец аудио |
 | **Fish Audio (прямой)** | `api.fish.audio/v1/tts` | `FISH_API_KEY` | каталог `fish.audio` (с кэшем русских голосов) и клонирование |
-| **Reformboss** *(опционально)* | OpenAI-совместимый HTTP-шлюз (`REFORMBOSS_BASE_URL`) | `REFORMBOSS_API_KEY` | список голосов сервиса |
+| **Reformboss (ElevenLabs)** *(опционально)* | OpenAI-совместимый HTTP-шлюз (`REFORMBOSS_BASE_URL`, по умолчанию `api.reformboss.com/v1`) | `REFORMBOSS_API_KEY` | список голосов сервиса |
 
 ### Модели OpenRouter
 | Модель | Формат | Голоса | Примечание |
@@ -108,6 +108,12 @@ setx FISH_API_KEY "sk-fish-..."
 * Ручные ключи **не сохраняются** в `settings_teratts.json` и очищаются при закрытии окна.
 * Дочерние процессы (`ffmpeg`, `Demagog-RS`, аннотатор) запускаются с очищенным окружением без API-ключей (аннотатору явно передаётся только `OPENROUTER_API_KEY`).
 
+### Ограничения облака
+* **OpenRouter** возвращает `mp3` (Fish) или `pcm` (HeyGen; для WAV-режима MP3 перекодируется через `ffmpeg` на этапе сборки). Прямой **Fish Audio** отдаёт `wav` нативно.
+* **HeyGen** отдаёт только `pcm` — клиент оборачивает его в WAV-контейнер сразу после получения.
+* Кэш докачки (`.cloud_cache`) учитывает модель, формат и хеш образца голоса.
+* Ориентировочные лимиты: OpenRouter — 20 запросов/мин (плюс суточный лимит на `:free`), Fish / Reformboss — до 5 одновременных запросов.
+
 ---
 
 ## Обновление моделей
@@ -131,6 +137,9 @@ python -X utf8 update_models.py --backup    # обновить с резервн
 | `models/sampler_teacher_8step.onnx` | ~244.6 МБ |
 | `models/vocoder.onnx` | ~96.7 МБ |
 | `ruaccent/` | ~502.8 МБ |
+| `styles/` *(10 стилей голосов)* | ~0.5 МБ |
+
+*(При обновлении скрипт также синхронизирует `config.json`, `unicode_indexer.json`, `app/configuration_teratts.py` и `app/modeling_teratts.py`; `app/teratts.py` и `app/teratts_ruaccent.py` не перезаписываются.)*
 
 ---
 
@@ -200,12 +209,12 @@ TeraTTS-GUI/
 ## Разработка и тесты
 
 ```powershell
-pip install -e ".[dev]"
+pip install -e ".[cpu,dev]"   # или ".[gpu,dev]", если используется CUDA
 ruff check --output-format=concise .
-pytest -q
+$env:PYTHONUTF8 = "1"; $env:QT_QPA_PLATFORM = "offscreen"; pytest -q
 ```
 
-Автотесты (`tests/test_*.py`, **179 тестов**) не требуют GPU, сети и скачанных моделей. В `tests/manual/` — ручные проверочные скрипты (живые облачные вызовы, замеры окна и т.п.).
+Автотесты (`tests/test_*.py`, **165 тестов**) не требуют GPU, сети, дисплея и скачанных моделей (`test_fish_cloning.py` проверяет состояние виджетов `TTSApp` в режиме `offscreen`, поэтому PySide6 и один из рантаймов ONNX должны быть установлены). В `tests/manual/` — ручные проверочные скрипты (живые облачные вызовы, замеры окна и т.п.).
 
 ### Известные особенности
 
@@ -218,7 +227,7 @@ pytest -q
 
 ## Документация
 
-* [`HELP.html`](HELP.html) — подробная справка пользователя (`F1`).
+* [`HELP.html`](HELP.html) — подробная справка пользователя (открывается локально по `F1` или в браузере; на GitHub отображается исходный HTML).
 * [`CHANGELOG.md`](CHANGELOG.md) — история изменений.
 * [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) — замеры производительности на CPU.
 
@@ -232,9 +241,9 @@ pytest -q
 |---|---:|---:|---:|---:|
 | короткая фраза | 40 | 2.62 | 0.37 | 0.141 |
 | один абзац | 149 | 10.53 | 0.91 | 0.086 |
-| **весь 1.txt, 93 чанка** | — | **833.2** | **71.6** | **0.086** |
+| **тестовый отрывок книги (`1.txt`), 93 чанка** | — | **833.2** | **71.6** | **0.086** |
 
-Полный отрывок 1.txt (≈14 мин аудио) на этой машине синтезируется ≈72 с.
+Полный тестовый отрывок (≈14 мин аудио; локальный файл `1.txt` не входит в репозиторий) на этой машине синтезируется ≈72 с.
 
 ---
 
@@ -242,9 +251,9 @@ pytest -q
 
 Код **TerraTTS Studio** распространяется по лицензии **[MIT](LICENSE)**.
 
-Сторонние компоненты и модели — по собственным лицензиям:
-* **TeraTTSv2** — модель синтеза речи ([`TeraSpace/TeraTTSv2`](https://huggingface.co/TeraSpace/TeraTTSv2))
-* **RUAccent** — расстановка русских ударений
-* **PySide6 (Qt for Python)** — LGPLv3 / коммерческая лицензия
-* **FFmpeg** — LGPL / GPL (в репозиторий не включается)
-* **Demagog-RS** — опциональный внешний препроцессор текста (в репозиторий не включается)
+Сторонние компоненты, адаптированный upstream-код и модели — по собственным лицензиям:
+* **TeraTTSv2 by TeraSpace** ([`TeraSpace/TeraTTSv2`](https://huggingface.co/TeraSpace/TeraTTSv2)) — веса и upstream-обвязка (`app/teratts.py`, `app/modeling_teratts.py`, `app/configuration_teratts.py`, `config.json`, `unicode_indexer.json`): **BigScience Open RAIL-M** с дополнительным условием коммерческой атрибуции (*«Text-to-speech powered by TeraTTSv2 by TeraSpace»*).
+* **RUAccent** ([`Den4ikAI/ruaccent`](https://github.com/Den4ikAI/ruaccent), Copyright Denis Petrov) — адаптация в `app/teratts_ruaccent.py` и словари: **MIT**.
+* **PySide6 (Qt for Python)** — LGPLv3 / коммерческая лицензия.
+* **FFmpeg** — LGPL / GPL (в зависимости от сборки; в репозиторий не включается).
+* **Demagog-RS** — опциональный внешний препроцессор текста (в репозиторий не включается).

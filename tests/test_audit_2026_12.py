@@ -206,3 +206,13 @@ def test_normalize_typography_no_unsupported_warning():
         for raw, expected in samples:
             assert normalize_input_text(raw, indexer) == expected
     assert caught == [], [str(w.message) for w in caught]
+
+
+def test_show_fatal_error_does_not_block_in_headless(monkeypatch, capsys):
+    """В offscreen/CI/pytest-среде _show_fatal_error пишет в stderr и не открывает модальный QMessageBox."""
+    monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
+    with patch.object(g.QMessageBox, "critical", side_effect=AssertionError("QMessageBox called in headless")):
+        g._show_fatal_error("Ошибка импорта", "onnxruntime отсутствует")
+    err = capsys.readouterr().err
+    assert "Ошибка импорта" in err
+    assert "onnxruntime отсутствует" in err

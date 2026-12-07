@@ -7,7 +7,7 @@ RTF = время генерации / длительность аудио (ме�
 
 ## 1. Локальный CPU-синтез (TeraTTS, ONNX, модель `distilled`)
 
-Источник: [bench_cpu.py](bench_cpu.py) → [bench_cpu_results.json](bench_cpu_results.json), 2026-10-15 10:43.
+Источник: [app/bench_cpu.py](../app/bench_cpu.py) → [app/bench_cpu_results.json](../app/bench_cpu_results.json), 2026-10-15 10:43.
 
 | Что синтезировали | Символов | Аудио, с | Синтез, с | RTF |
 |---|---:|---:|---:|---:|
@@ -62,5 +62,5 @@ RTF = время генерации / длительность аудио (ме�
 
 ## Как пополнять
 
-- Локальный замер: `venv\Scripts\python.exe bench_cpu.py` из папки `TeraTTS-GUI` (результат перезаписывает `bench_cpu_results.json`).
+- Локальный замер: `venv\Scripts\python.exe app\bench_cpu.py` из папки `TeraTTS-GUI` (результат перезаписывает `app/bench_cpu_results.json`).
 - Для новых прогонов добавляйте строку в соответствующую таблицу с датой и числами.

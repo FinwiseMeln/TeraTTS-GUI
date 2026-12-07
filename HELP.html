@@ -314,7 +314,7 @@
     <div class="hero-bar"></div>
     <h1>TerraTTS Studio — <span class="hl">книга в аудио</span> локально и в облаке</h1>
     <p class="hero-sub">Один интерфейс — четыре движка синтеза: оффлайн TeraTTS на ONNX (CPU или CUDA), Fish S2.1 и HeyGen через OpenRouter, прямой Fish Audio и Reformboss. Чтение FB2/EPUB/DOCX, нарезка, склейка ffmpeg, ударения, кэш и докачка — из одного окна.</p>
-    <div class="hero-meta">Windows 11 · Portable Python 3.12 · PySide6 · ONNX Runtime GPU 1.23.2 · 147 автотестов</div>
+    <div class="hero-meta">Windows 10/11 · Python 3.12 · PySide6 · ONNX Runtime 1.23.2 (CPU / CUDA) · 165 автотестов</div>
   </div>
   <div class="wall" role="list">
     <div class="mcard mcard-violet" role="listitem"><div class="mcard-num">4</div><div class="mcard-lab">бэкенда: локальный, OpenRouter, Fish, Reformboss</div></div>
@@ -517,7 +517,7 @@
       <div class="banner-num">07</div>
       <div class="banner-kick"><b>07</b> · Папки и файлы</div>
       <div class="banner-bar"></div>
-      <h2 id="section-07-title">Где что лежит в портативной сборке</h2>
+      <h2 id="section-07-title">Где что лежит в папке проекта</h2>
       <div class="banner-dot"></div>
     </header>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Структура папок">
@@ -584,7 +584,7 @@
     </div>
     <div class="check">
       <div class="check-ic">✓</div>
-      <p><b>147 автотестов.</b> Прогон: <code>venv\Scripts\python.exe -m pytest tests -q</code>. Тесты не требуют сети, моделей и дисплея.</p>
+      <p><b>165 автотестов.</b> Прогон: <code>venv\Scripts\python.exe -m pytest tests -q</code> (с <code>PYTHONUTF8=1</code> и <code>QT_QPA_PLATFORM=offscreen</code>). Тесты не требуют GPU, сети, моделей и дисплея.</p>
     </div>
   </section>
 
@@ -635,8 +635,8 @@
       <div class="tcard"><h3>Режим «Мульти» в окне</h3><p>Отдельный переключатель и загрузка <code>segments.json</code>; очередь, лимиты и докачка те же.</p></div>
     </div>
     <div class="callout" role="note">
-      <span class="callout__label">Полный план</span>
-      Ближайшие и отложенные работы с датами и критериями готовности — в <code>docs\PLAN-2026-12.md</code>.
+      <span class="callout__label">История изменений</span>
+      Подробный список релизов и исправлений ведётся в <code>CHANGELOG.md</code>.
     </div>
     <a class="back-to-top" href="#top">↑ Вернуться к началу</a>
   </section>
@@ -644,7 +644,7 @@
 </main>
 
 <footer style="margin-top:40px;padding-top:18px;border-top:1px solid rgba(23,32,51,.12);color:var(--muted);font-size:13px">
-  TerraTTS Studio · справка обновлена 01.12.2026 · Портативная сборка · PySide6 + ONNX Runtime GPU
+  TerraTTS Studio · справка обновлена 07.12.2026 · PySide6 + ONNX Runtime (CPU / CUDA)
 </footer>
 </div>
 

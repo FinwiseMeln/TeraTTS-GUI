@@ -105,8 +105,23 @@ FOOTNOTE_LABEL_TO_MODE = {
 FOOTNOTE_MODE_TO_LABEL = {v: k for k, v in FOOTNOTE_LABEL_TO_MODE.items()}
 
 
+def _is_headless_qt() -> bool:
+    """True в offscreen/CI/pytest-среде, где модальный QMessageBox некому закрыть."""
+    platform = (os.environ.get("QT_QPA_PLATFORM") or "").strip().lower()
+    if platform in ("offscreen", "minimal", "minimalegl"):
+        return True
+    if (os.environ.get("CI") or "").strip().lower() in ("1", "true", "yes"):
+        return True
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return True
+    return False
+
+
 def _show_fatal_error(title: str, message: str) -> None:
     """Показ критической ошибки до создания главного окна."""
+    if _is_headless_qt():
+        sys.stderr.write(f"{title}: {message}\n")
+        return
     try:
         ui.ensure_qapp()
         QMessageBox.critical(None, title, message)
