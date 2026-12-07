@@ -1,0 +1,5 @@
+# Зависимости для разработки: тесты, линт и аудит уязвимостей.
+# Установка: pip install -r requirements-dev.txt
+pytest>=8.0
+ruff>=0.6
+pip-audit>=2.7

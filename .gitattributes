@@ -1,0 +1,16 @@
+# По умолчанию — LF в репозитории, CRLF в рабочей копии на Windows.
+* text=auto eol=crlf
+
+# Бинарные файлы
+*.onnx binary
+*.npy binary
+*.png binary
+*.mp3 binary
+*.wav binary
+*.gz binary
+*.json.gz binary
+
+# Скрипты
+*.py text eol=crlf
+*.cmd text eol=crlf
+*.md text eol=crlf

@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "teratts-gui"
+version = "1.1.0"
+description = "TeraTTS GUI — локальный (ONNX) и облачный синтез речи"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = [
+    # H3: onnxruntime НЕ входит в базовые зависимости намеренно.
+    # Пакеты `onnxruntime` (CPU) и `onnxruntime-gpu` устанавливают ОДНИ И ТЕ ЖЕ
+    # файлы (onnxruntime/capi/*.dll, onnxruntime_pybind11_state.pyd — 316 общих
+    # путей из 316). Поставить оба в одно окружение нельзя: второй затирает
+    # первый, и CUDAExecutionProvider молча исчезает. Поэтому рантайм ставится
+    # одним из extras ниже.
+    "numpy>=2.5.2,<3",
+    # Трансформеры + токенизаторы turbo3.1 (sentencepiece обязателен для AutoTokenizer).
+    # ВНИМАНИЕ: 4.46.3 содержит известные advisories (проверка: pip-audit);
+    # обновление до 5.x меняет поведение AutoTokenizer — нужен прогон тестов.
+    "transformers==4.46.3",
+    "tokenizers==0.20.3",
+    "sentencepiece==0.2.2",
+    "huggingface_hub==0.36.2",
+    # GUI; предпрослушивание на Windows использует встроенный MCI
+    "PySide6-Essentials==6.12.0",
+    "Pillow==13.0.0",
+    # Озвучивание чисел («30%» -> «тридцать процентов»)
+    "num2words==0.5.14",
+    # Cloud: OpenRouter, Fish Audio, Reformboss
+    "httpx==0.28.1",
+    # H6: разбор FB2/EPUB/DOCX без XXE и XML-бомб
+    "defusedxml==0.7.1",
+]
+
+[project.optional-dependencies]
+# Выберите РОВНО ОДИН рантайм (см. комментарий в dependencies).
+gpu = ["onnxruntime-gpu>=1.23.2,<2"]   # CUDA 12.x, основной сценарий сборки
+cpu = ["onnxruntime>=1.23.2,<2"]       # без GPU; CUDAExecutionProvider будет недоступен
+# Опциональный проигрыватель: нужен только для teratts.play_stream()
+audio = ["sounddevice>=0.4.6"]
+dev = ["pytest>=8.0", "ruff>=0.6", "pip-audit>=2.7"]
+
+[project.urls]
+Homepage = "https://github.com/FinwiseMeln/TeraTTS-GUI"
+Repository = "https://github.com/FinwiseMeln/TeraTTS-GUI"
+Issues = "https://github.com/FinwiseMeln/TeraTTS-GUI/issues"
+
+[tool.setuptools]
+package-dir = { "" = "app" }
+py-modules = [
+    "teratts",
+    "teratts_ruaccent",
+    "modeling_teratts",
+    "configuration_teratts",
+    "annotator",
+    "fish_tts",
+    "openrouter_tts",
+    "cloud_worker",
+    "secrets_utils",
+    "book_converter",
+    "text_normalizer",
+    "reformboss_tts",
+    "teratts_gui",
+    "teratts_ui",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["app"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+exclude = ["venv", "python", "node_modules", "backup_*", "tmp"]
+
+[tool.ruff.lint]
+# Минимальный набор, который обязан быть чистым (F — pyflakes, E9 — синтаксис, B — баги).
+select = ["F", "E9", "B"]

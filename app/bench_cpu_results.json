@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-15 10:43:21",
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "os": "Windows-11-10.0.26100-SP0",
+    "logical_cores": 12
+  },
+  "model": "distilled",
+  "voice": "ru_m5",
+  "runs": [
+    {
+      "label": "short_phrase",
+      "chars": 40,
+      "bytes_utf8": 74,
+      "audio_s": 2.621,
+      "synth_s": 0.368,
+      "rtf": 0.141
+    },
+    {
+      "label": "one_paragraph",
+      "chars": 149,
+      "bytes_utf8": 269,
+      "audio_s": 10.534,
+      "synth_s": 0.91,
+      "rtf": 0.086
+    },
+    {
+      "label": "chunk_576b",
+      "chars": 15,
+      "bytes_utf8": 24,
+      "audio_s": 2.466,
+      "synth_s": 0.397,
+      "rtf": 0.161
+    }
+  ],
+  "load_model_s": 9.467,
+  "threads_used": 6,
+  "full_text": {
+    "chunks": 93,
+    "audio_s": 833.2,
+    "synth_s": 71.6,
+    "wall_s": 71.6,
+    "rtf": 0.086
+  }
+}

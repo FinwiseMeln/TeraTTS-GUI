@@ -1,0 +1,54 @@
+# Секреты — никогда не в репозиторий
+.env
+*.env.local
+secrets_utils.local.py
+
+# Портативное окружение и рантайм
+venv/
+python/
+pip/
+ffmpeg/
+Demagog-RS/
+git/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Данные и артефакты
+models/
+ruaccent/
+styles/
+output/
+.cloud_cache/
+temp/
+tmp/
+backup_*/
+reports/
+*.mp3
+*.wav
+*.log
+crash.log
+
+# Состояние и пользовательские кэши
+model_revision.txt
+settings_teratts.json
+fish_voices_ru.json
+fish_clones_cache.json
+.*_stage_test.txt
+
+# Локальные тестовые тексты
+1.txt
+2.txt
+
+# Артефакты сборки пакета
+*.egg-info/
+build/
+dist/
+node_modules/
+*.tsbuildinfo
+
+# Временные файлы сессий редактирования
+*.ps1
+commitmsg*.txt

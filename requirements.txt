@@ -1,0 +1,25 @@
+# Зависимости TeraTTS-GUI (Python 3.12, Windows x64)
+#
+# ВАЖНО (H3): рантайм ONNX ставится РОВНО ОДИН.
+#   `onnxruntime` и `onnxruntime-gpu` кладут одни и те же файлы
+#   (onnxruntime/capi/onnxruntime.dll, onnxruntime_pybind11_state.pyd — 316 общих
+#   путей из 316). Если поставить оба, второй затирает первый и
+#   CUDAExecutionProvider молча пропадает. В этой сборке используется GPU-вариант.
+#       pip install -r requirements.txt               # CUDA (как в текущем venv)
+#       pip install -r requirements.txt --no-deps onnxruntime  # только если GPU не нужен
+onnxruntime-gpu==1.23.2
+numpy==2.5.5
+# Трансформеры + токенизаторы turbo3.1 (sentencepiece обязателен для AutoTokenizer)
+transformers==4.46.3
+tokenizers==0.20.3
+sentencepiece==0.2.2
+huggingface_hub==0.36.2
+# GUI; предпрослушивание на Windows использует встроенный MCI
+PySide6-Essentials==6.12.0
+Pillow==13.0.0
+# Озвучивание чисел («30%» -> «тридцать процентов»)
+num2words==0.5.14
+# Cloud: OpenRouter, Fish Audio, Reformboss
+httpx==0.28.1
+# H6: разбор FB2/EPUB/DOCX без XXE и XML-бомб
+defusedxml==0.7.1
